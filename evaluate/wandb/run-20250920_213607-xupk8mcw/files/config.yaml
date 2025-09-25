@@ -1,0 +1,60 @@
+_wandb:
+    value:
+        cli_version: 0.19.6
+        code_path: code/evaluate/train_auxiliary_attention_intervention_addition.py
+        m: []
+        python_version: 3.10.12
+        t:
+            "1":
+                - 1
+                - 11
+                - 49
+                - 51
+                - 55
+                - 71
+            "2":
+                - 1
+                - 11
+                - 49
+                - 51
+                - 55
+                - 71
+            "3":
+                - 2
+                - 13
+                - 16
+                - 23
+                - 55
+            "4": 3.10.12
+            "5": 0.19.6
+            "6": 4.52.4
+            "8":
+                - 5
+            "12": 0.19.6
+            "13": linux-x86_64
+batch_size:
+    value: 1
+dims_to_train_mask_K:
+    value: 63-64
+dims_to_train_mask_Q:
+    value: 63-64
+l1_lambda:
+    value: 0.1
+lr:
+    value: 0.001
+model_weights:
+    value: checkpoints/llama_instruct_addition_finetuned_hooked.weights
+ood_length:
+    value: 200
+ood_length_start:
+    value: 150
+similarity_threshold:
+    value: null
+training_steps:
+    value: 2000
+wandb_entity:
+    value: transformersclub
+wandb_name:
+    value: train_aux_attn_add_150_200_63-64_WEIGHTS
+wandb_project:
+    value: algorithmic_reasoning

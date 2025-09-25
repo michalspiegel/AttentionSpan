@@ -5,73 +5,95 @@ from matplotlib.patches import Rectangle
 import os
 import pickle
 
-def visualize_attention(attn_scores: torch.Tensor, attn_labels: torch.Tensor, tokens, name="Unnamed", remove_ignore_values=True):
+def visualize_attention(attn_scores: torch.Tensor, attn_labels: torch.Tensor, tokens, preds, labels, name="Unnamed", remove_ignore_values=True):
     attn_scores_np = attn_scores.cpu().numpy().copy()
     attn_labels_np = attn_labels.cpu().numpy().copy()
     
-    row_tokens = tokens
-    col_tokens = tokens
+    # Convert preds and labels to numpy arrays if they are tensors
+    if isinstance(preds, torch.Tensor):
+        preds = preds.cpu().numpy()
+    if isinstance(labels, torch.Tensor):
+        labels = labels.cpu().numpy()
+    
+    # Track indices of mismatched predictions
+    mismatches = [i+1 for i, (p, l) in enumerate(zip(preds, labels)) if p != l and (p != -100 or l != -100)]
+
+    row_tokens = tokens.copy() if isinstance(tokens, list) else tokens
+    col_tokens = tokens.copy() if isinstance(tokens, list) else tokens
+    row_mask = None
     if remove_ignore_values:
         # Identify rows and columns to keep (those not containing only -100)
         rows_to_keep = ~np.all(attn_labels_np == -100, axis=1)
         cols_to_keep = ~np.all(attn_labels_np == -100, axis=0)
+        
+        # Track which indices are preserved after filtering
+        row_indices = [i for i, keep in enumerate(rows_to_keep) if keep]
+        col_indices = [i for i, keep in enumerate(cols_to_keep) if keep]
+        
         # Keep only the rows and columns that do not contain only -100
         attn_scores_np = attn_scores_np[rows_to_keep, :][:, cols_to_keep]
         attn_labels_np = attn_labels_np[rows_to_keep, :][:, cols_to_keep]
+        
+        # Create token labels, marking mismatches
         row_tokens = ["<>" if len(token) > 1 else token for i, token in enumerate(tokens) if rows_to_keep[i]]
         col_tokens = ["<>" if len(token) > 1 else token for i, token in enumerate(tokens) if cols_to_keep[i]]
+        
+        # Track which mismatches are still in the filtered data
+        row_mask = [i in mismatches for i in row_indices]
+    else:
+        row_mask = [i in mismatches for i in range(len(tokens))]
         
     rows, columns = attn_scores_np.shape
     assert attn_scores_np.shape == attn_labels_np.shape
 
     # Normalize attention scores to the range [0, 1]
-    attn_scores_np = (attn_scores_np - attn_scores_np.min()) / (attn_scores_np.max() - attn_scores_np.min())
-    
+    attn_scores_np = (attn_scores_np - attn_scores_np.min()) / (attn_scores_np.max() - attn_scores_np.min() + 1e-9)
     assert len(row_tokens) == rows and len(col_tokens) == columns
 
     fig, ax = plt.subplots(figsize=(10, 8))
     ax.set_title(f"Attention Scores on {name}")
-    cax = ax.imshow(attn_scores_np, cmap="gray", interpolation=None)
+    cax = ax.imshow(attn_scores_np, cmap="viridis", interpolation=None)
     fig.colorbar(cax, ax=ax, label="Attention Score")
 
     ax.set_xticks(np.arange(columns))
     ax.set_yticks(np.arange(rows))
-    if 20 > columns:
-        # Set major ticks to token positions and use token indices as labels if seq_len is large.
-        ax.set_xticklabels(col_tokens, fontsize=200//columns, rotation=45)
-        ax.set_yticklabels(row_tokens, fontsize=200//columns, rotation=45)
+    
+    # Determine font size based on number of columns
+    if columns <= 20:
+        fontsize = 200//columns
         linewidth = 50/columns
-    elif 50 > columns:
-        # Set major ticks to token positions and use token indices as labels if seq_len is large.
-        ax.set_xticklabels(col_tokens, fontsize=400//columns, rotation=45)
-        ax.set_yticklabels(row_tokens, fontsize=400//columns, rotation=45)
+    elif columns <= 50:
+        fontsize = 400//columns
         linewidth = 100/columns
-    elif 100 > columns:
-        # Set major ticks to token positions and use token indices as labels if seq_len is large.
-        ax.set_xticklabels(col_tokens, fontsize=800//columns, rotation=45)
-        ax.set_yticklabels(row_tokens, fontsize=800//columns, rotation=45)
+    elif columns <= 100:
+        fontsize = 800//columns
         linewidth = 200/columns
     else:
-        # Set major ticks to token positions and use token indices as labels if seq_len is large.
-        ax.set_xticklabels(col_tokens, fontsize=1600//columns, rotation=45)
-        ax.set_yticklabels(row_tokens, fontsize=1600//columns, rotation=45)
-        linewidth = 400/columns
+        fontsize = 1600//columns
+        linewidth = 0.001
     
-
-
+    # Set tick labels
+    xticklabels = col_tokens.copy()
+    yticklabels = row_tokens.copy()
     
-    # Set up grid lines manually via minor ticks for clarity.
+    ax.set_xticklabels(xticklabels, fontsize=fontsize, rotation=45)
+    ax.set_yticklabels(yticklabels, fontsize=fontsize, rotation=45)
+    
+    # Set up grid lines
     ax.set_xticks(np.arange(-.5, columns, 1), minor=True)
     ax.set_yticks(np.arange(-.5, rows, 1), minor=True)
     ax.grid(which="minor", color="gray", linestyle='-', linewidth=linewidth)
     ax.tick_params(which="minor", bottom=False, left=False)
 
-
-
     ax.set_xlabel("Tokens")
     ax.set_ylabel("Tokens")
     
-    # Draw manual border segments only for the external borders of regions where attn_labels_np == 1.
+    for i in range(len(row_mask)):
+        if row_mask[i]:
+            # Highlight row labels with incorrect predictions
+            ax.get_yticklabels()[i].set_color('red')
+            
+    # Draw borders for attention label regions
     for i in range(rows):
         for j in range(columns):
             if attn_labels_np[i, j] == 1:
@@ -126,11 +148,6 @@ def visualize_scores_on_reference_map(attn_scores, attn_labels, tokens, name, li
 
     rows, cols = attn_scores_np.shape
     assert attn_scores_np.shape == attn_labels_np.shape
-
-    for row in range(rows):
-        for col in range(cols):
-            if attn_labels_np[row, col] == 0 or attn_labels_np[row, col] == -100:
-                attn_scores_np[row, col] = 0
     
     # Normalize attention scores to the range [0, 1]
     attn_scores_np = (attn_scores_np - attn_scores_np.min()) / (attn_scores_np.max() - attn_scores_np.min())

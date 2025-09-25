@@ -1,0 +1,4 @@
+- training=null
+- model.checkpoint_filepath=checkpoints/llama_instruct_flip_flop_finetuned_grok.weights
+- model.is_pretrained=False
+- model.load_from_checkpoint=True

@@ -1,0 +1,41 @@
+wandb:
+  project: algorithmic_reasoning
+  name: llama_instruct_1B_successor_1_30_50_90
+model:
+  name: meta-llama/Llama-3.2-1B-Instruct
+  load_from_checkpoint: false
+  checkpoint_filepath: checkpoints/llama.weights
+  is_pretrained: true
+training:
+  epochs: 1
+  batch_size: 32
+  learning_rate: 5.0e-05
+  device: cuda
+  ignore_index: -100
+  save_checkpoint: true
+  checkpoint_filepath: checkpoints/llama_instruct_successors_finetuned.weights
+  dataset:
+    generator: SuccessorGenerator
+    generator_parameters:
+      seed: 0
+      use_instruction: true
+      use_few_shot: true
+      start_number_range: ${as_tuple:1,30}
+      length: ${as_tuple:2,4}
+      generate_attn_labels: false
+      apply_chat_template: true
+    num_samples: 100000
+evaluation:
+  device: cuda
+  batch_size: 1
+  visualize: true
+  dataset:
+    num_samples: 1000
+    generator: SuccessorGenerator
+    generator_parameters:
+      seed: 42
+      use_instruction: true
+      use_few_shot: true
+      start_number_range: ${as_tuple:50, 90}
+      length: ${as_tuple:5,6}
+      apply_chat_template: true

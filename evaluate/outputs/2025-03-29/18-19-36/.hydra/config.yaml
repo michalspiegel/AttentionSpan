@@ -1,0 +1,71 @@
+new_models:
+  wandb:
+    project: algorithmic_reasoning
+    name: Qwen2.5-1.5B-Instruct_successor_1_30_50_90_finetuned
+  model:
+    name: Qwen/Qwen2.5-1.5B-Instruct
+    load_from_checkpoint: false
+    checkpoint_filepath: checkpoints/Qwen2.5-1.5B-Instruct_successor_finetuned.weights
+    is_pretrained: true
+    model_configuration:
+      attention_probs_dropout_prob: 0.0
+      hidden_dropout_prob: 0.0
+  training:
+    epochs: 1
+    batch_size: 4
+    learning_rate: 5.0e-06
+    device: cuda
+    ignore_index: -100
+    save_checkpoint: true
+    checkpoint_filepath: checkpoints/Qwen2.5-1.5B-Instruct_successor_finetuned.weights
+    optimizer_parameters:
+      beta1: 0.95
+      beta2: 0.999
+      weight_decay: 0.2
+    train_dataset:
+      generator: SuccessorGenerator
+      generator_parameters:
+        seed: 0
+        use_instruction: true
+        use_few_shot: true
+        start_number_range: ${as_tuple:1,90}
+        length: ${as_tuple:2,4}
+        generate_attn_labels: false
+        apply_chat_template: true
+      num_samples: 100
+    val_dataset:
+      generator: SuccessorGenerator
+      generator_parameters:
+        seed: 0
+        use_instruction: true
+        use_few_shot: true
+        start_number_range: ${as_tuple:100,900}
+        length: ${as_tuple:5,6}
+        generate_attn_labels: false
+        apply_chat_template: true
+      num_samples: 100
+  evaluation:
+    device: cuda
+    batch_size: 16
+    visualize: false
+    name: Qwen2.5-1.5B-Instruct_successor_OOD_5_6_50_90
+    dataset1:
+      num_samples: 100
+      generator: SuccessorGenerator
+      generator_parameters:
+        seed: 42
+        use_instruction: true
+        use_few_shot: true
+        start_number_range: ${as_tuple:1,90}
+        length: ${as_tuple:2,4}
+        apply_chat_template: true
+    dataset2:
+      num_samples: 100
+      generator: SuccessorGenerator
+      generator_parameters:
+        seed: 42
+        use_instruction: true
+        use_few_shot: true
+        start_number_range: ${as_tuple:100, 900}
+        length: ${as_tuple:5,6}
+        apply_chat_template: true

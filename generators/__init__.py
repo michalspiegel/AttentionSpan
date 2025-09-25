@@ -6,3 +6,5 @@ from long_multiplication import LongMultiplicationGenerator
 from string_reversal import StringReversalGenerator
 from successor import SuccessorGenerator
 from value_assignment import ValueAssignmentGenerator
+from program_simulation import ProgramSimulationGenerator
+from count_zeros import CountZerosGenerator

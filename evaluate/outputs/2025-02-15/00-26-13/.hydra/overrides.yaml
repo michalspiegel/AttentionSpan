@@ -1,0 +1,9 @@
+- training.dataset.num_samples=10
+- evaluation.batch_size=1
+- evaluation.dataset1.num_samples=1
+- evaluation.dataset2.num_samples=1
+- evaluation.visualize=True
+- evaluation.dataset1.generator_parameters.length=${as_tuple:4,4}
+- evaluation.dataset2.generator_parameters.length=${as_tuple:5,5}
+- evaluation.dataset1.generator_parameters.start_number_range=${as_tuple:2,2}
+- evaluation.dataset2.generator_parameters.start_number_range=${as_tuple:2,2}

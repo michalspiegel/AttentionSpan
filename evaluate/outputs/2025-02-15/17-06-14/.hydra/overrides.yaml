@@ -1,0 +1,3 @@
+- training=null
+- model.checkpoint_filepath=checkpoints/old/llama_instruct_flip_flop_finetuned.weights
+- model.is_pretrained=False

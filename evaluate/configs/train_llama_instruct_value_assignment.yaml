@@ -30,16 +30,16 @@ training:
     generator: ValueAssignmentGenerator
     generator_parameters:
       seed: 0
-      length: ${as_tuple:1,5}
-      encoding_length: ${as_tuple:1,5}
+      length: ${as_tuple:5,5}
+      encoding_length: ${as_tuple:5,5}
       generate_attn_labels: False
     num_samples: 6000
   val_dataset:
     generator: ValueAssignmentGenerator
     generator_parameters:
       seed: 0
-      length: ${as_tuple:1,20}
-      encoding_length: ${as_tuple:1,10}
+      length: ${as_tuple:10,50}
+      encoding_length: ${as_tuple:10,20}
       generate_attn_labels: False
     num_samples: 100
 
@@ -54,8 +54,8 @@ evaluation:
     generator: ValueAssignmentGenerator
     generator_parameters:
       seed: 42
-      length: ${as_tuple:1,5}
-      encoding_length: ${as_tuple:1,5}
+      length: ${as_tuple:1,9}
+      encoding_length: ${as_tuple:1,9}
   dataset2:
     num_samples: 500
     generator: ValueAssignmentGenerator

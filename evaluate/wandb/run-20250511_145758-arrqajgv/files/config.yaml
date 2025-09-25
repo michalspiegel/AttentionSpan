@@ -1,0 +1,168 @@
+_wandb:
+    value:
+        cli_version: 0.19.6
+        m: []
+        python_version: 3.10.12
+        session_history: code/_session_history.ipynb
+        t:
+            "1":
+                - 1
+                - 11
+                - 49
+                - 51
+                - 55
+                - 71
+            "2":
+                - 1
+                - 11
+                - 49
+                - 51
+                - 55
+                - 71
+            "3":
+                - 2
+                - 13
+                - 16
+                - 23
+                - 24
+                - 55
+            "4": 3.10.12
+            "5": 0.19.6
+            "6": 4.50.3
+            "8":
+                - 1
+                - 5
+            "12": 0.19.6
+            "13": linux-x86_64
+NTK_by_parts_factor:
+    value: 8
+NTK_by_parts_high_freq_factor:
+    value: 4
+NTK_by_parts_low_freq_factor:
+    value: 1
+act_fn:
+    value: gelu
+attention_dir:
+    value: causal
+attn_only:
+    value: true
+attn_scale:
+    value: 32
+attn_scores_soft_cap:
+    value: -1
+attn_types:
+    value: null
+checkpoint_index:
+    value: null
+checkpoint_label_type:
+    value: null
+checkpoint_value:
+    value: null
+d_head:
+    value: 1024
+d_mlp:
+    value: 2048
+d_model:
+    value: 1024
+d_vocab:
+    value: 128256
+d_vocab_out:
+    value: 128256
+decoder_start_token_id:
+    value: null
+default_prepend_bos:
+    value: true
+device:
+    value: cuda
+dtype:
+    value: torch.float32
+eps:
+    value: 1e-05
+experts_per_token:
+    value: null
+final_rms:
+    value: false
+from_checkpoint:
+    value: false
+gated_mlp:
+    value: false
+init_mode:
+    value: gpt2
+init_weights:
+    value: true
+initializer_range:
+    value: 0.025
+load_in_4bit:
+    value: false
+model_name:
+    value: custom
+n_ctx:
+    value: 1024
+n_devices:
+    value: 1
+n_heads:
+    value: 1
+n_key_value_heads:
+    value: null
+n_layers:
+    value: 4
+n_params:
+    value: 16777216
+normalization_type:
+    value: LN
+num_experts:
+    value: null
+original_architecture:
+    value: null
+output_logits_soft_cap:
+    value: -1
+parallel_attn_mlp:
+    value: false
+positional_embedding_type:
+    value: rotary
+post_embedding_ln:
+    value: false
+relative_attention_max_distance:
+    value: null
+relative_attention_num_buckets:
+    value: null
+rotary_adjacent_pairs:
+    value: false
+rotary_base:
+    value: 10000
+rotary_dim:
+    value: 1024
+scale_attn_by_inverse_layer_idx:
+    value: false
+seed:
+    value: null
+tie_word_embeddings:
+    value: false
+tokenizer_name:
+    value: meta-llama/Llama-3.2-1B-Instruct
+tokenizer_prepends_bos:
+    value: true
+trust_remote_code:
+    value: false
+ungroup_grouped_query_attention:
+    value: false
+use_NTK_by_parts_rope:
+    value: false
+use_attn_in:
+    value: false
+use_attn_result:
+    value: false
+use_attn_scale:
+    value: true
+use_hook_mlp_in:
+    value: false
+use_hook_tokens:
+    value: false
+use_local_attn:
+    value: false
+use_normalization_before_and_after:
+    value: false
+use_split_qkv_input:
+    value: false
+window_size:
+    value: null

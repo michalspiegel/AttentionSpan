@@ -1,0 +1,66 @@
+wandb:
+  project: algorithmic_reasoning
+  name: Qwen2.5-1.5B-Instruct_string_reversal_20_50_finetuned
+model:
+  name: Qwen/Qwen2.5-1.5B-Instruct
+  load_from_checkpoint: false
+  checkpoint_filepath: checkpoints/Qwen2.5-1.5B-Instruct_string_reversal_finetuned.weights
+  is_pretrained: true
+  model_configuration:
+    attention_probs_dropout_prob: 0.0
+    hidden_dropout_prob: 0.0
+training:
+  epochs: 1
+  batch_size: 4
+  learning_rate: 5.0e-06
+  device: cuda
+  ignore_index: -100
+  save_checkpoint: true
+  checkpoint_filepath: checkpoints/Qwen2.5-1.5B-Instruct_string_reversal_finetuned.weights
+  optimizer_parameters:
+    beta1: 0.95
+    beta2: 0.999
+    weight_decay: 0.2
+  train_dataset:
+    generator: StringReversalGenerator
+    generator_parameters:
+      seed: 0
+      use_instruction: true
+      use_few_shot: true
+      length: ${as_tuple:1,10}
+      generate_attn_labels: false
+      apply_chat_template: true
+    num_samples: 6000
+  val_dataset:
+    generator: StringReversalGenerator
+    generator_parameters:
+      seed: 0
+      use_instruction: true
+      use_few_shot: true
+      length: ${as_tuple:11,50}
+      generate_attn_labels: false
+      apply_chat_template: true
+    num_samples: 100
+evaluation:
+  device: cuda
+  batch_size: 16
+  visualize: false
+  name: Qwen2.5-1.5B-Instruct_finetuned_string_reversal
+  dataset1:
+    num_samples: 100
+    generator: StringReversalGenerator
+    generator_parameters:
+      seed: 42
+      use_instruction: true
+      use_few_shot: true
+      length: ${as_tuple:1,10}
+      apply_chat_template: true
+  dataset2:
+    num_samples: 100
+    generator: StringReversalGenerator
+    generator_parameters:
+      seed: 42
+      use_instruction: true
+      use_few_shot: true
+      length: ${as_tuple:10,50}
+      apply_chat_template: true

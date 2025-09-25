@@ -1,0 +1,37 @@
+wandb:
+  project: algorithmic_reasoning
+  name: gemma_3_1b_it_value_assign_1_5_10_50_10_20_finetuned
+model:
+  name: google/gemma-3-1b-it
+  load_from_checkpoint: true
+  checkpoint_filepath: checkpoints/gemma_3_1b_it_value_assign_finetuned.weights
+  is_pretrained: false
+  model_configuration:
+    attention_probs_dropout_prob: 0.0
+    hidden_dropout_prob: 0.0
+training: null
+evaluation:
+  device: cuda
+  batch_size: 16
+  visualize: true
+  name: gemma_3_1b_it_finetuned_value_assign
+  dataset1:
+    num_samples: 10
+    generator: ValueAssignmentGenerator
+    generator_parameters:
+      seed: 42
+      use_instruction: true
+      use_few_shot: true
+      length: ${as_tuple:1,5}
+      encoding_length: ${as_tuple:1,5}
+      apply_chat_template: true
+  dataset2:
+    num_samples: 10
+    generator: ValueAssignmentGenerator
+    generator_parameters:
+      seed: 42
+      use_instruction: true
+      use_few_shot: true
+      length: ${as_tuple:10,50}
+      encoding_length: ${as_tuple:10,20}
+      apply_chat_template: true

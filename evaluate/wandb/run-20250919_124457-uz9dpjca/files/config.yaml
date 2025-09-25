@@ -1,0 +1,58 @@
+_wandb:
+    value:
+        cli_version: 0.19.6
+        code_path: code/evaluate/train_auxiliary_attention_intervention_multiplication.py
+        m: []
+        python_version: 3.10.12
+        t:
+            "1":
+                - 1
+                - 11
+                - 49
+                - 51
+                - 55
+                - 71
+            "2":
+                - 1
+                - 11
+                - 49
+                - 51
+                - 55
+                - 71
+            "3":
+                - 2
+                - 13
+                - 16
+                - 23
+                - 55
+            "4": 3.10.12
+            "5": 0.19.6
+            "6": 4.52.4
+            "8":
+                - 5
+            "12": 0.19.6
+            "13": linux-x86_64
+batch_size:
+    value: 1
+dims_to_train_mask_K:
+    value: 15-16
+dims_to_train_mask_Q:
+    value: 15-16
+l1_lambda:
+    value: 0
+lr:
+    value: 0.0001
+model_weights:
+    value: checkpoints/llama_instruct_addition_finetuned_hooked.weights
+ood_length:
+    value: 15
+similarity_threshold:
+    value: null
+training_steps:
+    value: 10000
+wandb_entity:
+    value: transformersclub
+wandb_name:
+    value: aux_attn_inter_multiplication_dims_15-16
+wandb_project:
+    value: algorithmic_reasoning

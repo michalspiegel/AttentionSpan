@@ -1,0 +1,36 @@
+wandb: Currently logged in as: spiegel-michal (transformersclub) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Using wandb-core as the SDK backend.  Please refer to https://wandb.me/wandb-core for more information.
+wandb: Tracking run with wandb version 0.19.6
+wandb: Run data is saved locally in /mnt/silenos/silenos1/nlp/projekty/aver/xspiege1/algorithmic_reasoning/wandb/run-20250924_140208-o2ten0an
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run gsm8k_extrapolation_run_gsm8k
+wandb: ⭐️ View project at https://wandb.ai/transformersclub/multidataset_length_extrapolation
+wandb: 🚀 View run at https://wandb.ai/transformersclub/multidataset_length_extrapolation/runs/o2ten0an
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+Loading base model from Hugging Face: meta-llama/Llama-3.2-1B-Instruct
+Loaded pretrained model meta-llama/Llama-3.2-1B-Instruct into HookedTransformer
+Loading 'gsm8k' dataset to perform length-based split...
+Generating train split:   0%|          | 0/7473 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 7473/7473 [00:00<00:00, 33321.29 examples/s]
+Generating test split:   0%|          | 0/1319 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1319/1319 [00:00<00:00, 36425.86 examples/s]
+Calculating token lengths for all examples in gsm8k...
+Tokenizing and Filtering gsm8k:   0%|          | 0/7473 [00:00<?, ?it/s]Tokenizing and Filtering gsm8k:   2%|▏         | 157/7473 [00:00<00:04, 1562.58it/s]Tokenizing and Filtering gsm8k:   6%|▌         | 437/7473 [00:00<00:03, 2285.09it/s]Tokenizing and Filtering gsm8k:   9%|▉         | 680/7473 [00:00<00:02, 2349.06it/s]Tokenizing and Filtering gsm8k:  13%|█▎        | 947/7473 [00:00<00:02, 2473.47it/s]Tokenizing and Filtering gsm8k:  16%|█▋        | 1216/7473 [00:00<00:02, 2549.42it/s]Tokenizing and Filtering gsm8k:  20%|█▉        | 1471/7473 [00:00<00:02, 2445.94it/s]Tokenizing and Filtering gsm8k:  23%|██▎       | 1717/7473 [00:00<00:02, 2362.40it/s]Tokenizing and Filtering gsm8k:  26%|██▌       | 1955/7473 [00:00<00:02, 2357.30it/s]Tokenizing and Filtering gsm8k:  30%|███       | 2246/7473 [00:00<00:02, 2523.31it/s]Tokenizing and Filtering gsm8k:  33%|███▎      | 2500/7473 [00:01<00:02, 2331.40it/s]Tokenizing and Filtering gsm8k:  38%|███▊      | 2830/7473 [00:01<00:01, 2605.76it/s]Tokenizing and Filtering gsm8k:  42%|████▏     | 3142/7473 [00:01<00:01, 2752.04it/s]Tokenizing and Filtering gsm8k:  46%|████▋     | 3458/7473 [00:01<00:01, 2869.69it/s]Tokenizing and Filtering gsm8k:  52%|█████▏    | 3857/7473 [00:01<00:01, 3196.30it/s]Tokenizing and Filtering gsm8k:  57%|█████▋    | 4281/7473 [00:01<00:00, 3503.43it/s]Tokenizing and Filtering gsm8k:  63%|██████▎   | 4692/7473 [00:01<00:00, 3682.83it/s]Tokenizing and Filtering gsm8k:  68%|██████▊   | 5104/7473 [00:01<00:00, 3811.16it/s]Tokenizing and Filtering gsm8k:  74%|███████▍  | 5546/7473 [00:01<00:00, 3990.68it/s]Tokenizing and Filtering gsm8k:  80%|███████▉  | 5947/7473 [00:01<00:00, 3986.50it/s]Tokenizing and Filtering gsm8k:  85%|████████▌ | 6372/7473 [00:02<00:00, 4062.76it/s]Tokenizing and Filtering gsm8k:  91%|█████████ | 6804/7473 [00:02<00:00, 4137.53it/s]Tokenizing and Filtering gsm8k:  97%|█████████▋| 7238/7473 [00:02<00:00, 4196.61it/s]Tokenizing and Filtering gsm8k: 100%|██████████| 7473/7473 [00:02<00:00, 3222.56it/s]
+wandb:                                                                                
+wandb: 🚀 View run gsm8k_extrapolation_run_gsm8k at: https://wandb.ai/transformersclub/multidataset_length_extrapolation/runs/o2ten0an
+wandb: ⭐️ View project at: https://wandb.ai/transformersclub/multidataset_length_extrapolation
+wandb: Synced 8 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20250924_140208-o2ten0an/logs
+
+--- Dataset Length Distribution ---
+Total valid samples processed: 7473
+Min length: 12
+25th percentile: 43.0
+Median length: 54.0
+75th percentile: 69.0
+90th percentile: 87.0
+95th percentile: 98.0
+Max length: 210
+-----------------------------------
+
+Created 'short' dataset with 7473 samples (lengths <= 300)
+Created 'long' dataset with 0 samples (lengths between 500 and 1000)
+Could not create non-empty short and long datasets based on the specified length criteria. Exiting.

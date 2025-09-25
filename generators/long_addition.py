@@ -65,7 +65,9 @@ class LongAdditionGenerator(DataGenerator):
                  ignore_index=-100,
                  generate_attn_labels=True,
                  eos_token_id=0,
-                 apply_chat_template=False):
+                 apply_chat_template=False,
+                 carry_positions=None,
+                 enforce_carry=False):
         self.random = random.Random(seed)
         self.tokenizer = tokenizer
         self.instruction = instruction
@@ -80,6 +82,8 @@ class LongAdditionGenerator(DataGenerator):
         self.eos_token_id = eos_token_id
         self.generate_attn_labels = generate_attn_labels
         self.apply_chat_template = apply_chat_template
+        self.carry_positions = carry_positions
+        self.enforce_carry = enforce_carry
 
     def generate_attention_labels(self, text_sample: str, 
                                   input_ids,
@@ -100,19 +104,45 @@ class LongAdditionGenerator(DataGenerator):
 
         for i in range(max_length):
             for j in range(num_of_nums):
-                attn_labels[instruction_length+prompt_length+generation_prompt_length+i-1, instruction_length+j*(max_length+1)+i] = 1.0
+                attn_labels[instruction_length+prompt_length+generation_prompt_length+i-1, instruction_length+j*(max_length+1) : instruction_length+j*(max_length+1)+i] = 1.0
 
         return attn_labels
 
+    def carry_map(self, a: int, b: int) -> list:
+        sa = list(map(int, str(a)[::-1]))
+        sb = list(map(int, str(b)[::-1]))
+        maxlen = max(len(sa), len(sb))
+        sa += [0] * (maxlen - len(sa))
+        sb += [0] * (maxlen - len(sb))
+        carry_in = 0
+        cmap = []
+        for da, db in zip(sa, sb):
+            total = da + db + carry_in
+            carry_out = 1 if total >= 10 else 0
+            cmap.append(carry_out)
+            carry_in = carry_out
+        return cmap
+
     def generate_sample(self) -> Tuple[str, torch.Tensor, torch.Tensor, torch.Tensor]:
+        if self.num_of_nums[1] > 2 and self.carry_positions is not None:
+            raise NotImplementedError("Cannot use multiple number addition and carry positions together.")
         
         text_sample = ""
-        numbers = []
+    
         num_of_nums = max(self.random.randint(*self.num_of_nums), 2)
-        for _ in range(num_of_nums):
-            num_digits = self.random.randint(*self.length)
-            num = self.random.randint(10**(num_digits-1), 10**num_digits)
-            numbers.append(num)
+        while True:
+            numbers = []
+            for _ in range(num_of_nums):
+                num_digits = self.random.randint(*self.length)
+                num = self.random.randint(10**(num_digits-1), 10**num_digits)
+                numbers.append(num)
+            if self.carry_positions is None:
+                break
+            elif self.enforce_carry:
+                if all(False if carry1 != carry2 else True for carry1, carry2 in zip(self.carry_map(numbers[0], numbers[1]), self.carry_positions)):
+                    break
+            elif  all(False if carry1==1 and carry2==0 else True for carry1, carry2 in zip(self.carry_map(numbers[0], numbers[1]), self.carry_positions)):
+                break
         sum_of_nums = sum(numbers)
         max_length = max([len(str(num)) for num in numbers]) + 1
         
@@ -182,7 +212,7 @@ class LongAdditionGenerator(DataGenerator):
         target_ids = target_ids[1:]
         
         attn_labels = None
-        if self.generate_attention_labels:
+        if self.generate_attn_labels:
             attn_labels = self.generate_attention_labels(text_sample, tokenized_sample[:-1], generation_prompt_length, num_of_nums, max_length, instruction_length, prompt_length, self.ignore_index)
         
         return text_sample, input_ids, target_ids, attn_labels

@@ -1,0 +1,7 @@
+- training=null
+- model.load_from_checkpoint=True
+- model.is_pretrained=False
+- evaluation.batch_size=1
+- evaluation.visualize=True
+- evaluation.dataset1.num_samples=1
+- evaluation.dataset2.num_samples=20

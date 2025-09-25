@@ -4,7 +4,7 @@ defaults:
 
 wandb:
   project: algorithmic_reasoning
-  name: llama_1B_instruct_flip_flop_10_reg_10_50_len_flip_finetuned
+  name: llama_1B_instruct_flip_flop_10_reg_10_50_len_flip_finetuned_grok
 
 model:
   name: meta-llama/Llama-3.2-1B-Instruct
@@ -22,7 +22,7 @@ training:
   device: cuda
   ignore_index: -100
   save_checkpoint: True
-  checkpoint_filepath: checkpoints/old/llama_instruct_flip_flop_finetuned.weights
+  checkpoint_filepath: checkpoints/llama_instruct_flip_flop_finetuned_grok.weights
   optimizer_parameters:
     beta1: 0.95
     beta2: 0.999
@@ -30,22 +30,22 @@ training:
   train_dataset:
     generator: FlipFlopGenerator
     generator_parameters:
-      seed: 0
+      seed: 1
       use_instruction: True
       use_few_shot: True
-      length: ${as_tuple:10,10}
+      length: ${as_tuple:1,10}
       use_flip: True
       num_registers: ${as_tuple:2,2}
       generate_attn_labels: False
       apply_chat_template: True
-    num_samples: 6000
+    num_samples: 10000
   val_dataset:
     generator: FlipFlopGenerator
     generator_parameters:
       seed: 0
       use_instruction: True
       use_few_shot: True
-      length: ${as_tuple:10,20}
+      length: ${as_tuple:11,100}
       use_flip: True
       num_registers: ${as_tuple:2,2}
       generate_attn_labels: False
@@ -57,26 +57,26 @@ evaluation:
   device: cuda
   batch_size: 16
   visualize: False
-  name: llama_1B_instruct_finetuned_flip_flop
+  name: llama_1B_instruct_finetuned_flip_flop_grok_BIG_OOD
   dataset1:
-    num_samples: 100
+    num_samples: 30
     generator: FlipFlopGenerator
     generator_parameters:
       seed: 42
       use_instruction: True
       use_few_shot: True
-      length: ${as_tuple:10,10}
+      length: ${as_tuple:1,10}
       use_flip: True
       num_registers: ${as_tuple:2,2}
       apply_chat_template: True
   dataset2:
-    num_samples: 500
+    num_samples: 1
     generator: FlipFlopGenerator
     generator_parameters:
       seed: 42
       use_instruction: True
       use_few_shot: True
-      length: ${as_tuple:11,20}
+      length: ${as_tuple:11,100}
       use_flip: True
       num_registers: ${as_tuple:2,2}
       apply_chat_template: True

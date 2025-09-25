@@ -38,7 +38,7 @@ training:
     generator: LongMultiplicationGenerator
     generator_parameters:
       seed: 0
-      length: ${as_tuple:1,5}
+      length: ${as_tuple:4,6}
       generate_attn_labels: False
     num_samples: 100
 
@@ -59,7 +59,7 @@ evaluation:
     generator: LongMultiplicationGenerator
     generator_parameters:
       seed: 42
-      length: ${as_tuple:4,5}
+      length: ${as_tuple:4,6}
 
 
   

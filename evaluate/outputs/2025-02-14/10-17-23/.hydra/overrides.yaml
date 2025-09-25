@@ -1,0 +1,3 @@
+- training=null
+- model.is_pretrained=False
+- model.load_from_checkpoint=True

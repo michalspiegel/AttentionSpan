@@ -1,0 +1,74 @@
+wandb:
+  project: algorithmic_reasoning
+  name: gemma_3_1b_it_flip_flop_10_reg_10_50_len_flip_finetuned_grok
+model:
+  name: google/gemma-3-1b-it
+  load_from_checkpoint: false
+  checkpoint_filepath: checkpoints/gemma_3_1b_it_flip_flop_finetuned_grok.weights
+  is_pretrained: true
+  model_configuration:
+    attention_probs_dropout_prob: 0.0
+    hidden_dropout_prob: 0.0
+training:
+  epochs: 1
+  batch_size: 4
+  learning_rate: 5.0e-06
+  device: cuda
+  ignore_index: -100
+  save_checkpoint: true
+  checkpoint_filepath: checkpoints/gemma_3_1b_it_flip_flop_finetuned_grok.weights
+  optimizer_parameters:
+    beta1: 0.95
+    beta2: 0.999
+    weight_decay: 0.2
+  train_dataset:
+    generator: FlipFlopGenerator
+    generator_parameters:
+      seed: 1
+      use_instruction: true
+      use_few_shot: true
+      length: ${as_tuple:1,10}
+      use_flip: true
+      num_registers: ${as_tuple:2,2}
+      generate_attn_labels: false
+      apply_chat_template: true
+    num_samples: 10000
+  val_dataset:
+    generator: FlipFlopGenerator
+    generator_parameters:
+      seed: 0
+      use_instruction: true
+      use_few_shot: true
+      length: ${as_tuple:11,100}
+      use_flip: true
+      num_registers: ${as_tuple:2,2}
+      generate_attn_labels: false
+      apply_chat_template: true
+    num_samples: 100
+evaluation:
+  device: cuda
+  batch_size: 16
+  visualize: false
+  name: gemma_3_1b_it_finetuned_flip_flop_grok_BIG_OOD
+  dataset1:
+    num_samples: 30
+    generator: FlipFlopGenerator
+    generator_parameters:
+      seed: 42
+      use_instruction: true
+      use_few_shot: true
+      length: ${as_tuple:1,10}
+      use_flip: true
+      num_registers: ${as_tuple:2,2}
+      apply_chat_template: true
+  dataset2:
+    num_samples: 1
+    generator: FlipFlopGenerator
+    generator_parameters:
+      seed: 42
+      use_instruction: true
+      use_few_shot: true
+      length: ${as_tuple:11,100}
+      use_flip: true
+      num_registers: ${as_tuple:2,2}
+      apply_chat_template: true

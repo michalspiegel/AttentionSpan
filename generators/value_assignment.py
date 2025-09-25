@@ -55,8 +55,8 @@ class ValueAssignmentGenerator(DataGenerator):
                  few_shot_samples=DEFAULT_FEW_SHOT_SAMPLES,
                  use_instruction=False,
                  use_few_shot=False,
-                 charset_from=set("qwertzuiopasdfghjklyxcvbnmQWERTZUIOPASDFGHJKLYXCVBNM1234567890"),
-                 charset_to=set("qwertzuiopasdfghjklyxcvbnmQWERTZUIOPASDFGHJKLYXCVBNM1234567890"),
+                 charset_from='!"#$%&\'()*+,-./0123456789:;<>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\x00\x01\x02\x03\x04\x05\x06\x07\x08\t\n',
+                 charset_to='!"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\x00\x01\x02\x03\x04\x05\x06\x07\x08\t\n',
                  length=(1,100),
                  encoding_length=(1,100),
                  ignore_index=-100,
@@ -114,8 +114,7 @@ class ValueAssignmentGenerator(DataGenerator):
     def generate_sample(self) -> Tuple[str, torch.Tensor, torch.Tensor, torch.Tensor]:
         encoding_length = self.random.randint(*self.encoding_length)
         charset_from_subset = self.random.sample(self.charset_from, k=encoding_length)
-        charset_to_subset = self.random.sample(self.charset_to, k=encoding_length)
-        random_assignment = {char:self.random.choice(charset_to_subset) for char in self.random.sample(charset_from_subset, k=encoding_length)}
+        random_assignment = {char:self.random.choice(self.charset_to) for char in charset_from_subset}
         random_input = self.random.choices(charset_from_subset, k=self.random.randint(*self.length))
         encoded_input = [random_assignment[char] for char in random_input]
         

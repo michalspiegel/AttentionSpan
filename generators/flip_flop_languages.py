@@ -178,7 +178,7 @@ class FlipFlopGenerator(DataGenerator):
         target_ids = target_ids[1:]
         
         attn_labels = None
-        if self.generate_attention_labels:
+        if self.generate_attn_labels:
             attn_labels = self.generate_attention_labels(text_sample, tokenized_sample[:-1], generation_prompt_length, instruction_length, prompt_length, self.ignore_index)
         
         return text_sample, input_ids, target_ids, attn_labels

@@ -1,0 +1,13 @@
+- model.model_configuration.attention_probs_dropout_prob=0.10081685411521597
+- model.model_configuration.hidden_dropout_prob=0.04484330831855546
+- training.batch_size=4
+- training.learning_rate=1.4219347478139748e-05
+- training.optimizer_parameters.beta1=0.9341338513214352
+- training.optimizer_parameters.beta2=0.99
+- training.optimizer_parameters.weight_decay=0.04970561190567608
+- training.dataset.num_samples=10
+- evaluation.batch_size=32
+- evaluation.dataset1.num_samples=100
+- evaluation.dataset2.num_samples=100
+- training.save_checkpoint=False
+- evaluation.visualize=False

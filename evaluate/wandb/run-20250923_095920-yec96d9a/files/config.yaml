@@ -1,0 +1,42 @@
+_wandb:
+    value:
+        cli_version: 0.19.6
+        code_path: code/evaluate/train_single_head_string_reversal.py
+        m: []
+        python_version: 3.10.12
+        t:
+            "1":
+                - 1
+                - 11
+                - 49
+                - 50
+                - 55
+                - 71
+            "2":
+                - 1
+                - 11
+                - 49
+                - 50
+                - 55
+                - 71
+            "3":
+                - 2
+                - 13
+                - 16
+                - 23
+                - 55
+            "4": 3.10.12
+            "5": 0.19.6
+            "6": 4.52.4
+            "8":
+                - 5
+            "12": 0.19.6
+            "13": linux-x86_64
+evaluation:
+    value: '{''device'': ''cuda'', ''batch_size'': 4, ''visualize'': True, ''name'': ''llama_single_head_string_reversal'', ''dataset1'': {''num_samples'': 100, ''generator'': ''StringReversalGenerator'', ''generator_parameters'': {''seed'': 42, ''use_instruction'': False, ''use_few_shot'': False, ''length'': ''${as_tuple:1,10}'', ''generate_attn_labels'': True, ''apply_chat_template'': False}}, ''dataset2'': {''num_samples'': 100, ''generator'': ''StringReversalGenerator'', ''generator_parameters'': {''seed'': 42, ''use_instruction'': False, ''use_few_shot'': False, ''length'': ''${as_tuple:10,50}'', ''generate_attn_labels'': True, ''apply_chat_template'': False}}, ''interpolation_extrapolation'': {''enabled'': True, ''min_len'': 1, ''max_len'': 60, ''num_steps'': 60, ''num_samples_per_length'': 10}}'
+model:
+    value: '{''name'': ''meta-llama/Llama-3.2-1B-Instruct'', ''load_from_checkpoint'': False, ''is_pretrained'': False, ''model_configuration'': {''num_hidden_layers'': 1, ''num_attention_heads'': 1, ''attention_probs_dropout_prob'': 0.0, ''hidden_dropout_prob'': 0.0, ''num_key_value_heads'': 1, ''hidden_size'': 512, ''intermediate_size'': 2048}}'
+training:
+    value: '{''epochs'': 1, ''batch_size'': 32, ''learning_rate'': 0.001, ''device'': ''cuda'', ''ignore_index'': -100, ''save_checkpoint'': True, ''checkpoint_filepath'': ''checkpoints/llama_single_head_string_reversal.weights'', ''optimizer_parameters'': {''beta1'': 0.9, ''beta2'': 0.95, ''weight_decay'': 0.1}, ''train_dataset'': {''generator'': ''StringReversalGenerator'', ''generator_parameters'': {''seed'': 0, ''use_instruction'': False, ''use_few_shot'': False, ''length'': ''${as_tuple:1,10}'', ''generate_attn_labels'': True, ''apply_chat_template'': False}, ''num_samples'': 1000000}, ''val_dataset_id'': {''generator'': ''StringReversalGenerator'', ''generator_parameters'': {''seed'': 0, ''use_instruction'': False, ''use_few_shot'': False, ''length'': ''${as_tuple:1,10}'', ''generate_attn_labels'': True, ''apply_chat_template'': False}, ''num_samples'': 100}, ''val_dataset_ood'': {''generator'': ''StringReversalGenerator'', ''generator_parameters'': {''seed'': 0, ''use_instruction'': False, ''use_few_shot'': False, ''length'': ''${as_tuple:11,20}'', ''generate_attn_labels'': True, ''apply_chat_template'': False}, ''num_samples'': 100}, ''early_stopping'': {''enabled'': True, ''patience'': 10, ''id_accuracy_threshold'': 0.99, ''ood_accuracy_threshold'': 0.1}}'
+wandb:
+    value: '{''project'': ''algorithmic_reasoning'', ''name'': ''llama_single_head_string_reversal''}'

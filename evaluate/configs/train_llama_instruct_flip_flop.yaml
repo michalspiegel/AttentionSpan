@@ -35,12 +35,12 @@ training:
       use_flip: True
       num_registers: ${as_tuple:2,2}
       generate_attn_labels: False
-    num_samples: 6000
+    num_samples: 10000
   val_dataset:
     generator: FlipFlopGenerator
     generator_parameters:
       seed: 0
-      length: ${as_tuple:1,20}
+      length: ${as_tuple:11,100}
       use_flip: True
       num_registers: ${as_tuple:2,2}
       generate_attn_labels: False

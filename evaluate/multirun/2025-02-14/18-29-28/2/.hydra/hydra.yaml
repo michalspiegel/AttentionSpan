@@ -1,0 +1,190 @@
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  sweep:
+    dir: multirun/${now:%Y-%m-%d}/${now:%H-%M-%S}
+    subdir: ${hydra.job.num}
+  launcher:
+    _target_: hydra._internal.core_plugins.basic_launcher.BasicLauncher
+  sweeper:
+    sampler:
+      _target_: optuna.samplers.TPESampler
+      seed: null
+      consider_prior: true
+      prior_weight: 1.0
+      consider_magic_clip: true
+      consider_endpoints: false
+      n_startup_trials: 10
+      n_ei_candidates: 24
+      multivariate: false
+      warn_independent_sampling: true
+    _target_: hydra_plugins.hydra_optuna_sweeper.optuna_sweeper.OptunaSweeper
+    direction: maximize
+    storage: null
+    study_name: accuracy
+    n_trials: 20
+    n_jobs: 1
+    search_space: null
+    params: null
+    custom_search_space: null
+  help:
+    app_name: ${hydra.job.name}
+    header: '${hydra.help.app_name} is powered by Hydra.
+
+      '
+    footer: 'Powered by Hydra (https://hydra.cc)
+
+      Use --hydra-help to view Hydra specific help
+
+      '
+    template: '${hydra.help.header}
+
+      == Configuration groups ==
+
+      Compose your configuration from those groups (group=option)
+
+
+      $APP_CONFIG_GROUPS
+
+
+      == Config ==
+
+      Override anything in the config (foo.bar=value)
+
+
+      $CONFIG
+
+
+      ${hydra.help.footer}
+
+      '
+  hydra_help:
+    template: 'Hydra (${hydra.runtime.version})
+
+      See https://hydra.cc for more info.
+
+
+      == Flags ==
+
+      $FLAGS_HELP
+
+
+      == Configuration groups ==
+
+      Compose your configuration from those groups (For example, append hydra/job_logging=disabled
+      to command line)
+
+
+      $HYDRA_CONFIG_GROUPS
+
+
+      Use ''--cfg hydra'' to Show the Hydra config.
+
+      '
+    hydra_help: ???
+  hydra_logging:
+    version: 1
+    formatters:
+      simple:
+        format: '[%(asctime)s][HYDRA] %(message)s'
+    handlers:
+      console:
+        class: logging.StreamHandler
+        formatter: simple
+        stream: ext://sys.stdout
+    root:
+      level: INFO
+      handlers:
+      - console
+    loggers:
+      logging_example:
+        level: DEBUG
+    disable_existing_loggers: false
+  job_logging:
+    version: 1
+    formatters:
+      simple:
+        format: '[%(asctime)s][%(name)s][%(levelname)s] - %(message)s'
+    handlers:
+      console:
+        class: logging.StreamHandler
+        formatter: simple
+        stream: ext://sys.stdout
+      file:
+        class: logging.FileHandler
+        formatter: simple
+        filename: ${hydra.runtime.output_dir}/${hydra.job.name}.log
+    root:
+      level: INFO
+      handlers:
+      - console
+      - file
+    disable_existing_loggers: false
+  env: {}
+  mode: MULTIRUN
+  searchpath: []
+  callbacks: {}
+  output_subdir: .hydra
+  overrides:
+    hydra:
+    - hydra/sweeper=optuna
+    - hydra.sweeper.study_name=accuracy
+    - hydra.sweeper.direction=maximize
+    - hydra.sweeper.n_trials=20
+    - hydra.sweeper.n_jobs=1
+    - hydra.mode=MULTIRUN
+    task:
+    - model.model_configuration.attention_probs_dropout_prob=0.047420080582546015
+    - model.model_configuration.hidden_dropout_prob=0.06874571503902867
+    - training.batch_size=32
+    - training.learning_rate=5.714344453249598e-05
+    - training.optimizer_parameters.beta1=0.9418968905507937
+    - training.optimizer_parameters.beta2=0.99
+    - training.optimizer_parameters.weight_decay=0.19951861150959752
+    - training.dataset.num_samples=1000
+    - evaluation.batch_size=16
+    - evaluation.dataset1.num_samples=16
+    - evaluation.dataset2.num_samples=100
+    - training.save_checkpoint=False
+    - evaluation.visualize=False
+  job:
+    name: evaluate_transformers_model
+    chdir: null
+    override_dirname: evaluation.batch_size=16,evaluation.dataset1.num_samples=16,evaluation.dataset2.num_samples=100,evaluation.visualize=False,model.model_configuration.attention_probs_dropout_prob=0.047420080582546015,model.model_configuration.hidden_dropout_prob=0.06874571503902867,training.batch_size=32,training.dataset.num_samples=1000,training.learning_rate=5.714344453249598e-05,training.optimizer_parameters.beta1=0.9418968905507937,training.optimizer_parameters.beta2=0.99,training.optimizer_parameters.weight_decay=0.19951861150959752,training.save_checkpoint=False
+    id: '2'
+    num: 2
+    config_name: llama_instruct_string_reversal.yaml
+    env_set: {}
+    env_copy: []
+    config:
+      override_dirname:
+        kv_sep: '='
+        item_sep: ','
+        exclude_keys: []
+  runtime:
+    version: 1.3.2
+    version_base: '1.2'
+    cwd: /mnt/silenos/silenos1/nlp/projekty/aver/xspiege1/algorithmic_reasoning/evaluate
+    config_sources:
+    - path: hydra.conf
+      schema: pkg
+      provider: hydra
+    - path: /mnt/silenos/silenos1/nlp/projekty/aver/xspiege1/algorithmic_reasoning/evaluate/configs
+      schema: file
+      provider: main
+    - path: ''
+      schema: structured
+      provider: schema
+    output_dir: /mnt/silenos/silenos1/nlp/projekty/aver/xspiege1/algorithmic_reasoning/evaluate/multirun/2025-02-14/18-29-28/2
+    choices:
+      hydra/env: default
+      hydra/callbacks: null
+      hydra/job_logging: default
+      hydra/hydra_logging: default
+      hydra/hydra_help: default
+      hydra/help: default
+      hydra/sweeper: optuna
+      hydra/sweeper/sampler: tpe
+      hydra/launcher: basic
+      hydra/output: default
+  verbose: false

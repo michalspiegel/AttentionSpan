@@ -1,0 +1,87 @@
+wandb:
+  project: algorithmic_reasoning
+  name: gemma_3_1b_it_string_reversal_20_50_finetuned_OOD_early
+model:
+  name: google/gemma-3-1b-it
+  load_from_checkpoint: true
+  checkpoint_filepath: checkpoints/gemma_3_1b_it_string_reversal_finetuned.weights
+  is_pretrained: false
+  model_configuration:
+    attention_probs_dropout_prob: 0.0
+    hidden_dropout_prob: 0.0
+training:
+  epochs: 1
+  batch_size: 4
+  learning_rate: 5.0e-06
+  device: cuda
+  ignore_index: -100
+  save_checkpoint: true
+  checkpoint_filepath: checkpoints/gemma_3_1b_it_string_reversal_finetuned_OOD_early.weights
+  optimizer_parameters:
+    beta1: 0.95
+    beta2: 0.999
+    weight_decay: 0.2
+  train_dataset:
+    generator: StringReversalGenerator
+    generator_parameters:
+      seed: 0
+      use_instruction: true
+      use_few_shot: true
+      length: ${as_tuple:1,10}
+      generate_attn_labels: false
+      apply_chat_template: true
+    num_samples: 15000
+  val_dataset_id:
+    generator: StringReversalGenerator
+    generator_parameters:
+      seed: 0
+      use_instruction: true
+      use_few_shot: true
+      length: ${as_tuple:1,10}
+      generate_attn_labels: false
+      apply_chat_template: true
+    num_samples: 100
+  val_dataset_ood:
+    generator: StringReversalGenerator
+    generator_parameters:
+      seed: 0
+      use_instruction: true
+      use_few_shot: true
+      length: ${as_tuple:11,50}
+      generate_attn_labels: false
+      apply_chat_template: true
+    num_samples: 100
+  early_stopping:
+    enabled: true
+    patience: 10
+    id_accuracy_threshold: 0.99
+    ood_accuracy_threshold: 0.1
+evaluation:
+  device: cuda
+  batch_size: 4
+  visualize: false
+  name: gemma_3_1b_it_finetuned_string_reversal_OOD_early
+  dataset1:
+    num_samples: 100
+    generator: StringReversalGenerator
+    generator_parameters:
+      seed: 42
+      use_instruction: true
+      use_few_shot: true
+      length: ${as_tuple:1,10}
+      apply_chat_template: true
+  dataset2:
+    num_samples: 500
+    generator: StringReversalGenerator
+    generator_parameters:
+      seed: 42
+      use_instruction: true
+      use_few_shot: true
+      length: ${as_tuple:10,50}
+      apply_chat_template: true
+interpolation_extrapolation:
+  enabled: true
+  min_len: 1
+  max_len: 60
+  num_steps: 60
+  num_samples_per_length: 10

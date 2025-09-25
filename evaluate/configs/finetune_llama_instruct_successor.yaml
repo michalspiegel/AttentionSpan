@@ -44,8 +44,8 @@ training:
       seed: 0
       use_instruction: True
       use_few_shot: True
-      start_number_range: ${as_tuple:1,200}
-      length: ${as_tuple:2,6}
+      start_number_range: ${as_tuple:100,900}
+      length: ${as_tuple:5,6}
       generate_attn_labels: False
       apply_chat_template: True
     num_samples: 100

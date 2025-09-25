@@ -1,0 +1,48 @@
+wandb: Currently logged in as: spiegel-michal (transformersclub) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Using wandb-core as the SDK backend.  Please refer to https://wandb.me/wandb-core for more information.
+wandb: Tracking run with wandb version 0.19.6
+wandb: Run data is saved locally in /mnt/silenos/silenos1/nlp/projekty/aver/xspiege1/algorithmic_reasoning/wandb/run-20250924_141541-6her1369
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run tat_qa_extrapolation_run_gsm8k
+wandb: ⭐️ View project at https://wandb.ai/transformersclub/multidataset_length_extrapolation
+wandb: 🚀 View run at https://wandb.ai/transformersclub/multidataset_length_extrapolation/runs/6her1369
+WARNING:root:You are not using LayerNorm, so the writing weights can't be centered! Skipping
+Loading base model from Hugging Face: meta-llama/Llama-3.2-1B-Instruct
+Loaded pretrained model meta-llama/Llama-3.2-1B-Instruct into HookedTransformer
+Loading 'next-tat/TAT-QA' dataset to perform length-based split...
+Generating train split: 0 examples [00:00, ? examples/s]Failed to convert pandas DataFrame to Arrow Table from file '/nlp/projekty/aver/xspiege1/algorithmic_reasoning/.cache/hub/datasets--next-tat--TAT-QA/snapshots/c96247f5077eac447f63527fd3dcfdc58bb56d6a/tatqa_dataset_train.json' with error <class 'pyarrow.lib.ArrowInvalid'>: ('cannot mix list and non-list, non-null values', 'Conversion failed for column questions with type object')
+ERROR:datasets.packaged_modules.json.json:Failed to convert pandas DataFrame to Arrow Table from file '/nlp/projekty/aver/xspiege1/algorithmic_reasoning/.cache/hub/datasets--next-tat--TAT-QA/snapshots/c96247f5077eac447f63527fd3dcfdc58bb56d6a/tatqa_dataset_train.json' with error <class 'pyarrow.lib.ArrowInvalid'>: ('cannot mix list and non-list, non-null values', 'Conversion failed for column questions with type object')
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 0 examples [00:00, ? examples/s]Failed to convert pandas DataFrame to Arrow Table from file '/nlp/projekty/aver/xspiege1/algorithmic_reasoning/.cache/hub/datasets--next-tat--TAT-QA/snapshots/c96247f5077eac447f63527fd3dcfdc58bb56d6a/tatqa_dataset_train.json' with error <class 'pyarrow.lib.ArrowInvalid'>: ('cannot mix list and non-list, non-null values', 'Conversion failed for column questions with type object')
+ERROR:datasets.packaged_modules.json.json:Failed to convert pandas DataFrame to Arrow Table from file '/nlp/projekty/aver/xspiege1/algorithmic_reasoning/.cache/hub/datasets--next-tat--TAT-QA/snapshots/c96247f5077eac447f63527fd3dcfdc58bb56d6a/tatqa_dataset_train.json' with error <class 'pyarrow.lib.ArrowInvalid'>: ('cannot mix list and non-list, non-null values', 'Conversion failed for column questions with type object')
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 0 examples [00:00, ? examples/s]
+Traceback (most recent call last):
+  File "/mnt/silenos/silenos1/nlp/projekty/aver/xspiege1/algorithmic_reasoning/.env/lib/python3.10/site-packages/datasets/builder.py", line 1855, in _prepare_split_single
+    for _, table in generator:
+  File "/mnt/silenos/silenos1/nlp/projekty/aver/xspiege1/algorithmic_reasoning/.env/lib/python3.10/site-packages/datasets/packaged_modules/json/json.py", line 172, in _generate_tables
+    raise ValueError(
+ValueError: Failed to convert pandas DataFrame to Arrow Table from file /nlp/projekty/aver/xspiege1/algorithmic_reasoning/.cache/hub/datasets--next-tat--TAT-QA/snapshots/c96247f5077eac447f63527fd3dcfdc58bb56d6a/tatqa_dataset_train.json.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/mnt/silenos/silenos1/nlp/projekty/aver/xspiege1/algorithmic_reasoning/evaluate/finetune_multidataset_length_extrapolation.py", line 578, in <module>
+    main(args)
+  File "/mnt/silenos/silenos1/nlp/projekty/aver/xspiege1/algorithmic_reasoning/evaluate/finetune_multidataset_length_extrapolation.py", line 487, in main
+    short_samples, long_samples = handler.load_and_split_dataset()
+  File "/mnt/silenos/silenos1/nlp/projekty/aver/xspiege1/algorithmic_reasoning/evaluate/finetune_multidataset_length_extrapolation.py", line 67, in load_and_split_dataset
+    dataset = load_dataset(self.dataset_name, split="train", trust_remote_code=True)
+  File "/mnt/silenos/silenos1/nlp/projekty/aver/xspiege1/algorithmic_reasoning/.env/lib/python3.10/site-packages/datasets/load.py", line 2084, in load_dataset
+    builder_instance.download_and_prepare(
+  File "/mnt/silenos/silenos1/nlp/projekty/aver/xspiege1/algorithmic_reasoning/.env/lib/python3.10/site-packages/datasets/builder.py", line 925, in download_and_prepare
+    self._download_and_prepare(
+  File "/mnt/silenos/silenos1/nlp/projekty/aver/xspiege1/algorithmic_reasoning/.env/lib/python3.10/site-packages/datasets/builder.py", line 1001, in _download_and_prepare
+    self._prepare_split(split_generator, **prepare_split_kwargs)
+  File "/mnt/silenos/silenos1/nlp/projekty/aver/xspiege1/algorithmic_reasoning/.env/lib/python3.10/site-packages/datasets/builder.py", line 1742, in _prepare_split
+    for job_id, done, content in self._prepare_split_single(
+  File "/mnt/silenos/silenos1/nlp/projekty/aver/xspiege1/algorithmic_reasoning/.env/lib/python3.10/site-packages/datasets/builder.py", line 1898, in _prepare_split_single
+    raise DatasetGenerationError("An error occurred while generating the dataset") from e
+datasets.exceptions.DatasetGenerationError: An error occurred while generating the dataset
+[1;34mwandb[0m: 
+[1;34mwandb[0m: 🚀 View run [33mtat_qa_extrapolation_run_gsm8k[0m at: [34mhttps://wandb.ai/transformersclub/multidataset_length_extrapolation/runs/6her1369[0m
+[1;34mwandb[0m: Find logs at: [1;35m../../../../../mnt/silenos/silenos1/nlp/projekty/aver/xspiege1/algorithmic_reasoning/wandb/run-20250924_141541-6her1369/logs[0m

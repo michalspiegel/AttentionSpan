@@ -1,0 +1,24 @@
+wandb:
+  project: algorithmic_reasoning
+  name: llama_1B_instruct_addition_2nums_1-5_6-10_digits
+model:
+  name: meta-llama/Llama-3.2-1B-Instruct
+  load_from_checkpoint: true
+  checkpoint_filepath: checkpoints/llama.weights
+  is_pretrained: false
+training: null
+evaluation:
+  device: cuda
+  batch_size: 64
+  visualize: true
+  name: llama_1B_instruct_finetuned_addition
+  dataset:
+    num_samples: 10
+    generator: LongAdditionGenerator
+    generator_parameters:
+      seed: 0
+      use_instruction: true
+      use_few_shot: true
+      length: ${as_tuple:21,50}
+      num_of_nums: ${as_tuple:2,2}
+      apply_chat_template: true

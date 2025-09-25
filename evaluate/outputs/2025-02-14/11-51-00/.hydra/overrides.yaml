@@ -1,0 +1,2 @@
+- training.dataset.num_samples=10
+- evaluation.dataset.num_samples=10

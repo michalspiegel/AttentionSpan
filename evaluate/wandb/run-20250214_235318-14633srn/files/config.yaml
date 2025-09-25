@@ -1,0 +1,40 @@
+_wandb:
+    value:
+        cli_version: 0.19.6
+        code_path: code/evaluate/evaluate_transformers_model.py
+        m: []
+        python_version: 3.10.12
+        t:
+            "1":
+                - 1
+                - 11
+                - 49
+                - 50
+                - 55
+            "2":
+                - 1
+                - 11
+                - 49
+                - 50
+                - 55
+            "3":
+                - 2
+                - 13
+                - 16
+                - 23
+                - 55
+            "4": 3.10.12
+            "5": 0.19.6
+            "6": 4.48.3
+            "8":
+                - 5
+            "12": 0.19.6
+            "13": linux-x86_64
+evaluation:
+    value: '{''device'': ''cuda'', ''batch_size'': 1, ''visualize'': True, ''name'': ''llama_instruct_1B_successor_OOD_5_6_50_90'', ''dataset1'': {''num_samples'': 1, ''generator'': ''SuccessorGenerator'', ''generator_parameters'': {''seed'': 42, ''use_instruction'': True, ''use_few_shot'': True, ''start_number_range'': ''${as_tuple:2,2}'', ''length'': ''${as_tuple:2,2}'', ''apply_chat_template'': True}}, ''dataset2'': {''num_samples'': 1, ''generator'': ''SuccessorGenerator'', ''generator_parameters'': {''seed'': 42, ''use_instruction'': True, ''use_few_shot'': True, ''start_number_range'': ''${as_tuple:2,2}'', ''length'': ''${as_tuple:2,2}'', ''apply_chat_template'': True}}}'
+model:
+    value: '{''name'': ''meta-llama/Llama-3.2-1B-Instruct'', ''load_from_checkpoint'': False, ''checkpoint_filepath'': ''checkpoints/llama_instruct_successor_finetuned.weights'', ''is_pretrained'': True, ''model_configuration'': {''attention_probs_dropout_prob'': 0.0, ''hidden_dropout_prob'': 0.0}}'
+training:
+    value: '{''epochs'': 1, ''batch_size'': 4, ''learning_rate'': 5e-06, ''device'': ''cuda'', ''ignore_index'': -100, ''save_checkpoint'': True, ''checkpoint_filepath'': ''checkpoints/llama_instruct_successor_finetuned.weights'', ''optimizer_parameters'': {''beta1'': 0.95, ''beta2'': 0.999, ''weight_decay'': 0.2}, ''dataset'': {''generator'': ''SuccessorGenerator'', ''generator_parameters'': {''seed'': 0, ''use_instruction'': True, ''use_few_shot'': True, ''start_number_range'': ''${as_tuple:1,90}'', ''length'': ''${as_tuple:2,4}'', ''generate_attn_labels'': False, ''apply_chat_template'': True}, ''num_samples'': 10}}'
+wandb:
+    value: '{''project'': ''algorithmic_reasoning'', ''name'': ''llama_instruct_1B_successor_1_30_50_90_finetuned''}'

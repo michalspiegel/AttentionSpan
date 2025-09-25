@@ -31,14 +31,14 @@ training:
     generator: StringReversalGenerator
     generator_parameters:
       seed: 0
-      length: ${as_tuple:10,20}
+      length: ${as_tuple:1,10}
       generate_attn_labels: False
     num_samples: 6000
   val_dataset:
     generator: StringReversalGenerator
     generator_parameters:
       seed: 0
-      length: ${as_tuple:1,50}
+      length: ${as_tuple:11,50}
       generate_attn_labels: False
     num_samples: 100
 
@@ -54,13 +54,13 @@ evaluation:
     generator: StringReversalGenerator
     generator_parameters:
       seed: 42
-      length: ${as_tuple:10,20}
+      length: ${as_tuple:1,10}
   
   dataset2:
     num_samples: 500
     generator: StringReversalGenerator
     generator_parameters:
       seed: 42
-      length: ${as_tuple:1,10}
+      length: ${as_tuple:11,50}
 
   

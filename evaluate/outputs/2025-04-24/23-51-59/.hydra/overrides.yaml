@@ -1,0 +1,4 @@
+- evaluation.dataset1.num_samples=10
+- evaluation.dataset2.num_samples=10
+- evaluation.visualize=True
+- evaluation.batch_size=1

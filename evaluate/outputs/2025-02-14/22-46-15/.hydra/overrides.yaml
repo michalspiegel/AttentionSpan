@@ -1,0 +1,5 @@
+- training.dataset.num_samples=10
+- evaluation.batch_size=1
+- evaluation.dataset1.num_samples=1
+- evaluation.dataset2.num_samples=1
+- evaluation.visualize=True

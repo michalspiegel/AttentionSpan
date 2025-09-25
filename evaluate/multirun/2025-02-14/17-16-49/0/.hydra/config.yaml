@@ -1,0 +1,36 @@
+wandb:
+  project: algorithmic_reasoning
+model:
+  name: meta-llama/Llama-3.2-1B
+  load_from_checkpoint: false
+  checkpoint_filepath: checkpoints/llama.weights
+  is_pretrained: false
+training:
+  epochs: 4
+  batch_size: 32
+  learning_rate: 5.0e-05
+  device: cuda:7
+  ignore_index: -100
+  save_checkpoint: true
+  checkpoint_filepath: checkpoints/model.weights
+  dataset:
+    generator: StringReversalGenerator
+    generator_parameters:
+      seed: 0
+      use_instruction: true
+      use_few_shot: true
+      length: ${as_tuple:1,50}
+      generate_attn_labels: false
+    num_samples: 10000
+evaluation:
+  device: cuda:7
+  batch_size: 1
+  visualize: true
+  dataset:
+    num_samples: 10
+    generator: StringReversalGenerator
+    generator_parameters:
+      seed: 42
+      use_instruction: true
+      use_few_shot: true
+      length: ${as_tuple:50,100}

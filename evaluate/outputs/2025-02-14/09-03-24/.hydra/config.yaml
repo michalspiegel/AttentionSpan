@@ -1,0 +1,40 @@
+wandb:
+  project: algorithmic_reasoning
+  name: llama_1B_instruct_multiplication_1-5_6-10_digits
+model:
+  name: meta-llama/Llama-3.2-1B-Instruct
+  load_from_checkpoint: false
+  checkpoint_filepath: checkpoints/llama.weights
+  is_pretrained: true
+training:
+  epochs: 1
+  batch_size: 16
+  learning_rate: 5.0e-05
+  device: cuda
+  ignore_index: -100
+  save_checkpoint: true
+  checkpoint_filepath: checkpoints/llama_instruct_multiplication_finetuned.weights
+  dataset:
+    generator: LongMultiplicationGenerator
+    generator_parameters:
+      seed: 0
+      use_instruction: true
+      use_few_shot: true
+      length: ${as_tuple:1,5}
+      generate_attn_labels: false
+      apply_chat_template: true
+    num_samples: 1000000
+evaluation:
+  device: cuda
+  batch_size: 1
+  visualize: true
+  name: llama_1B_instruct_finetuned_multiplication
+  dataset:
+    num_samples: 1000
+    generator: LongMultiplicationGenerator
+    generator_parameters:
+      seed: 0
+      use_instruction: true
+      use_few_shot: true
+      length: ${as_tuple:6,10}
+      apply_chat_template: true

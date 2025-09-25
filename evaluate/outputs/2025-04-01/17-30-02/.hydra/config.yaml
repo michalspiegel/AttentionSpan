@@ -1,0 +1,37 @@
+wandb:
+  project: algorithmic_reasoning
+  name: Qwen2.5-1.5B-Instruct_addition_2nums_1-5_6-10_digits_finetuned_shorted_OOD
+model:
+  name: Qwen/Qwen2.5-1.5B-Instruct
+  load_from_checkpoint: true
+  checkpoint_filepath: checkpoints/Qwen2.5-1.5B-Instruct_addition_finetuned_shorted_OOD.weights
+  is_pretrained: false
+  model_configuration:
+    attention_probs_dropout_prob: 0.0
+    hidden_dropout_prob: 0.0
+training: null
+evaluation:
+  device: cuda
+  batch_size: 1
+  visualize: true
+  name: Qwen2.5-1.5B-Instruct_finetuned_addition_shorted_OOD_OOD
+  dataset1:
+    num_samples: 10
+    generator: LongAdditionGenerator
+    generator_parameters:
+      seed: 42
+      use_instruction: true
+      use_few_shot: true
+      length: ${as_tuple:1,4}
+      num_of_nums: ${as_tuple:2,2}
+      apply_chat_template: true
+  dataset2:
+    num_samples: 10
+    generator: LongAdditionGenerator
+    generator_parameters:
+      seed: 42
+      use_instruction: true
+      use_few_shot: true
+      length: ${as_tuple:5,10}
+      num_of_nums: ${as_tuple:2,2}
+      apply_chat_template: true

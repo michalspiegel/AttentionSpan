@@ -1,0 +1,7 @@
+- model.name=meta-llama/Llama-3.2-1B-Instruct
+- model.weights_path=./evaluate/checkpoints/llama_instruct_addition_finetuned_OOD_early.weights
+- task_config=evaluate/configs/finetune_llama_instruct_addition.yaml
+- finetuning.ood_length=275
+- +finetuning.ood_length_min=142
+- +finetuning.ood_length_max=275
+- finetuning.seed=42

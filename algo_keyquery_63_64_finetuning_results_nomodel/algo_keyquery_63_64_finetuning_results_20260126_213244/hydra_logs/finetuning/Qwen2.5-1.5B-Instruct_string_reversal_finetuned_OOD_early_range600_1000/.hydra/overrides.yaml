@@ -1,0 +1,8 @@
+- model.name=Qwen/Qwen2.5-1.5B-Instruct
+- model.weights_path=./evaluate/checkpoints/Qwen2.5-1.5B-Instruct_string_reversal_finetuned_OOD_early.weights
+- task_config=evaluate/configs/finetune_qwen_instruct_string_reversal.yaml
+- finetuning.ood_length=408
+- finetuning.lr=0.001
+- +finetuning.ood_length_min=208
+- +finetuning.ood_length_max=408
+- finetuning.seed=42

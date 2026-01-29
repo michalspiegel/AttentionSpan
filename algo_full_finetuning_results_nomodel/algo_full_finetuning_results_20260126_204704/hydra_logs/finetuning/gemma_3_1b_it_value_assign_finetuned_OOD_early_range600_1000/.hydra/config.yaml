@@ -1,0 +1,21 @@
+model:
+  name: google/gemma-3-1b-it
+  weights_path: ./evaluate/checkpoints/gemma_3_1b_it_value_assign_finetuned_OOD_early.weights
+task_config: evaluate/configs/finetune_gemma_instruct_value_assignment.yaml
+finetuning:
+  warmup_steps: 50
+  ood_length: 289
+  training_steps: 3000
+  batch_size: 4
+  lr: 1.0e-05
+  seed: 42
+  dims_to_train_mask_Q: 63-64
+  dims_to_train_mask_K: 63-64
+  interpolation_extrapolation:
+    enabled: true
+    min_len: 1
+    max_len: 2000
+    num_steps: 100
+    num_samples_per_length: 10
+  ood_length_min: 89
+  ood_length_max: 289

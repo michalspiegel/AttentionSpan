@@ -1,0 +1,8 @@
+- model.name=google/gemma-3-1b-it
+- model.weights_path=./evaluate/checkpoints/gemma_3_1b_it_multiplication_finetuned_OOD_early.weights
+- task_config=evaluate/configs/finetune_gemma_instruct_multiplication.yaml
+- finetuning.ood_length=19
+- finetuning.lr=0.001
+- +finetuning.ood_length_min=17
+- +finetuning.ood_length_max=19
+- finetuning.seed=43

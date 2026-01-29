@@ -1,0 +1,7 @@
+- model.name=Qwen/Qwen2.5-1.5B-Instruct
+- model.weights_path=./evaluate/checkpoints/Qwen2.5-1.5B-Instruct_multiplication_finetuned_OOD_early.weights
+- task_config=evaluate/configs/finetune_qwen_instruct_multiplication.yaml
+- finetuning.ood_length=13
+- +finetuning.ood_length_min=9
+- +finetuning.ood_length_max=13
+- finetuning.seed=42

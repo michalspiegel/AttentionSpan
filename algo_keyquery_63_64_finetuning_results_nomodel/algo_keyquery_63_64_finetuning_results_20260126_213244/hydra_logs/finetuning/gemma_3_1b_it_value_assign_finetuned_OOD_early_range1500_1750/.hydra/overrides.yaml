@@ -1,0 +1,8 @@
+- model.name=google/gemma-3-1b-it
+- model.weights_path=./evaluate/checkpoints/gemma_3_1b_it_value_assign_finetuned_OOD_early.weights
+- task_config=evaluate/configs/finetune_gemma_instruct_value_assignment.yaml
+- finetuning.ood_length=664
+- finetuning.lr=0.001
+- +finetuning.ood_length_min=539
+- +finetuning.ood_length_max=664
+- finetuning.seed=43
